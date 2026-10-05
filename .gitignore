@@ -22,6 +22,7 @@ env/
 checkpoints/*.pt
 checkpoints/*.pth
 checkpoints/*.ckpt
+!checkpoints/manuscript_values.pt
 data/
 datasets/
 

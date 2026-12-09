@@ -1,0 +1,489 @@
+{
+ "common": {
+  "batch": 8,
+  "crop": 256,
+  "lr": 0.0001,
+  "n_val": 1000,
+  "val_every": 12500,
+  "threads": 4,
+  "data_mode": "stream",
+  "workers": 8,
+  "detector": "weights/yolov8n_bdd100k.pt",
+  "task_res": 640,
+  "mlp_ratio": 4,
+  "shift": 4,
+  "tau_mode": "linear",
+  "tau_min": 0.2,
+  "tau_max": 0.8,
+  "b_min": 2.0,
+  "b_max": 50.0,
+  "alpha_init": "uniform_tau",
+  "train_mask": "st",
+  "steps": 112500
+ },
+ "note": "Reduced GPU budget with the manuscript architecture and losses: identical to experiments_full.json except 112,500 steps per run (~13.9 epochs of the full split) and model selection on the first 1,000 held-out images every 12,500 steps.  Used by run_all.sh REDUCED=1; the manuscript must then state 112,500 iterations instead of 300 epochs.",
+ "runs": [
+  {
+   "name": "proposed_k10_s0",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.01_s0",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k10_s0",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.001_s0",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_k10_s1",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.01_s1",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k10_s1",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.001_s1",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_k10_s2",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.01_s2",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k10_s2",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.001_s2",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.005_s0",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.05_s0",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.005_s1",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.05_s1",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.005_s2",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "static_l0.05_s2",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k5_s0",
+   "gating": "soft",
+   "kappa": 5.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k20_s0",
+   "gating": "soft",
+   "kappa": 20.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "soft_nocomm_l0.001_s0",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "prop_map_l0.001_s0",
+   "gating": "soft",
+   "tau_mode": "proportional",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "hardtrained_l0.001_s0",
+   "gating": "hard",
+   "hard_mapping": "proportional",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "fix_inv_l0.001_s0",
+   "gating": "soft",
+   "dec_cond": "inv",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 0,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k5_s1",
+   "gating": "soft",
+   "kappa": 5.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k20_s1",
+   "gating": "soft",
+   "kappa": 20.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "soft_nocomm_l0.001_s1",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "prop_map_l0.001_s1",
+   "gating": "soft",
+   "tau_mode": "proportional",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "hardtrained_l0.001_s1",
+   "gating": "hard",
+   "hard_mapping": "proportional",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "fix_inv_l0.001_s1",
+   "gating": "soft",
+   "dec_cond": "inv",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 1,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k5_s2",
+   "gating": "soft",
+   "kappa": 5.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "proposed_l0.001_k20_s2",
+   "gating": "soft",
+   "kappa": 20.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "soft_nocomm_l0.001_s2",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "prop_map_l0.001_s2",
+   "gating": "soft",
+   "tau_mode": "proportional",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "hardtrained_l0.001_s2",
+   "gating": "hard",
+   "hard_mapping": "proportional",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "fix_inv_l0.001_s2",
+   "gating": "soft",
+   "dec_cond": "inv",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "seed": 2,
+   "arch": "hybrid"
+  },
+  {
+   "name": "hyperprior_l0.01_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.001_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.005_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.05_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.01_s1",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "hyperprior_l0.001_s1",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "hyperprior_l0.005_s1",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "hyperprior_l0.05_s1",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "hyperprior_l0.01_s2",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "hyperprior_l0.001_s2",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "hyperprior_l0.005_s2",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "hyperprior_l0.05_s2",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 2
+  }
+ ]
+}

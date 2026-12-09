@@ -1,0 +1,14 @@
+{
+ "run": "soft_nocomm_l0.001_s0",
+ "n_images": 100,
+ "source": "data/bdd100k/calib (BDD100K train_004, disjoint)",
+ "ratio_actual_over_predicted": {
+  "le1_pct": 0.0,
+  "median": 1.0009747192764364,
+  "p95": 1.0017081349695631,
+  "p99": 1.002182969136141,
+  "max": 1.0025181966719912,
+  "n": 400
+ },
+ "delta": 0.003
+}

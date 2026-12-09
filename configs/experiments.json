@@ -1,0 +1,195 @@
+{
+ "common": {
+  "steps": 4500,
+  "batch": 8,
+  "crop": 128,
+  "lr": 0.0001,
+  "threads": 2,
+  "val_every": 500,
+  "mlp_ratio": 2,
+  "shift": 0,
+  "tau_mode": "schedule",
+  "alpha_init": "normal",
+  "n_val": 16
+ },
+ "note": "Reduced CPU budget used for the revision results (paper protocol, Table 2: 300 epochs, 256x256 crops, RTX 4090). Two operating points: OP-A lambda=0.01 (the value of Table 2; with L = D + lambda*R and D = MSE on [0,1] this gives ~0.1-0.2 bpp, below every S_max of Table 1) and OP-B lambda=0.001 (~0.45 bpp, i.e. around S_max(5 Mbps)=0.465 bpp, where the latency contract is binding). kappa / no-L_comm ablations at OP-B, seed 0. LEGACY ARCHITECTURE: these released CPU runs predate the checklist revision and used MLP ratio 2, no window shift and the schedule gate; the flags mlp_ratio/shift/tau_mode/alpha_init pin that architecture so the released checkpoints and results are reproducible.  The manuscript protocol is configs/experiments_full.json (reduced GPU budget: configs/experiments_reduced.json).",
+ "runs": [
+  {
+   "name": "proposed_k10_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "seed": 0
+  },
+  {
+   "name": "static_l0.01_s0",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_k10_s1",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "seed": 1
+  },
+  {
+   "name": "static_l0.01_s1",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "proposed_k10_s2",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "seed": 2
+  },
+  {
+   "name": "static_l0.01_s2",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "static_l0.001_s0",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "static_l0.005_s0",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "static_l0.05_s0",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k10_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k10_s1",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "seed": 1
+  },
+  {
+   "name": "proposed_l0.001_k10_s2",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "seed": 2
+  },
+  {
+   "name": "static_l0.001_s1",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "static_l0.001_s2",
+   "arch": "hybrid",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "proposed_l0.001_k5_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 5.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k20_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 20.0,
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "seed": 0
+  },
+  {
+   "name": "soft_nocomm_l0.001_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.01_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.001_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.005_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.005,
+   "alpha": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.05_s0",
+   "arch": "balle",
+   "gating": "none",
+   "lmbda": 0.05,
+   "alpha": 0.0,
+   "seed": 0
+  }
+ ]
+}

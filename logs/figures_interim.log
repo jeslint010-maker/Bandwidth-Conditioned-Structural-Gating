@@ -1,0 +1,11 @@
+/workspace/bcsg-revision/repo/make_figures.py:41: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set_xlim(0, 1.2); ax.legend(fontsize=5.5, loc='lower right')
+saved fig2_rd_kodak.png
+saved fig2_rd_clic.png
+saved fig_violation_vs_bandwidth_OPA.png
+saved fig_violation_vs_bandwidth_OPB.png
+saved fig_latency_hist_5mbps_OPA.png
+saved fig_latency_hist_5mbps_OPB.png
+saved fig_estimate_vs_actual.png
+saved fig_training_curves.png
+saved fig_kappa_sensitivity.png

@@ -1,0 +1,13 @@
+OP,run,dataset,Soft: A(5)⊆A(10)⊆A(20)⊆A(50) (%),BCP: coded set nested across B (% images)
+OP-A (λ=0.01),proposed_k10_s0,bdd100k,100.0,100.0
+OP-A (λ=0.01),proposed_k10_s0,kodak,100.0,100.0
+OP-A (λ=0.01),proposed_k10_s1,bdd100k,100.0,100.0
+OP-A (λ=0.01),proposed_k10_s1,kodak,100.0,100.0
+OP-A (λ=0.01),proposed_k10_s2,bdd100k,100.0,100.0
+OP-A (λ=0.01),proposed_k10_s2,kodak,100.0,100.0
+OP-B (λ=0.001),proposed_l0.001_k10_s0,bdd100k,100.0,100.0
+OP-B (λ=0.001),proposed_l0.001_k10_s0,kodak,100.0,100.0
+OP-B (λ=0.001),proposed_l0.001_k10_s1,bdd100k,100.0,100.0
+OP-B (λ=0.001),proposed_l0.001_k10_s1,kodak,100.0,100.0
+OP-B (λ=0.001),proposed_l0.001_k10_s2,bdd100k,100.0,100.0
+OP-B (λ=0.001),proposed_l0.001_k10_s2,kodak,100.0,100.0

@@ -1,0 +1,14 @@
+{
+ "run": "proposed_k10_s2",
+ "n_images": 100,
+ "source": "data/bdd100k/calib (BDD100K train_004, disjoint)",
+ "ratio_actual_over_predicted": {
+  "le1_pct": 0.25,
+  "median": 1.0023040469015307,
+  "p95": 1.0031937186059006,
+  "p99": 1.0036186827717073,
+  "max": 1.0038004783742789,
+  "n": 400
+ },
+ "delta": 0.004
+}

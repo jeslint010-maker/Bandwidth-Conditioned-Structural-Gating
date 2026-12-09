@@ -1,0 +1,4 @@
+[static_l0.001_s2] bdd100k: 200 images in 998s
+[static_l0.001_s2] kodak: 24 images in 144s
+[static_l0.001_s2] clic: being evaluated by another process, skipped
+[static_l0.001_s2] clic: 41 images in 1379s

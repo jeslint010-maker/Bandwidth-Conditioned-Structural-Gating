@@ -1,0 +1,25 @@
+run,config,gate_B,active_set_B,g,k,psnr,est_bpp,mean_g_active
+proposed_k10_s0,soft B=5,5,5,gate,61,24.883,0.1185,0.672
+proposed_k10_s0,soft B=10,10,10,gate,98,24.711,0.1241,0.694
+proposed_k10_s0,soft B=20,20,20,gate,142,24.439,0.1289,0.725
+proposed_k10_s0,soft B=50,50,50,gate,184,24.531,0.1568,0.796
+proposed_k10_s0,"A(5), g(50)",50,5,gate,61,24.149,0.1319,0.931
+proposed_k10_s0,"A(50), g(5)",5,50,gate,184,24.884,0.1351,0.424
+proposed_k10_s0,"A(5), g=1",5,5,ones,61,23.892,0.1358,1.0
+proposed_k10_s0,"A(50), g=1",50,50,ones,184,24.892,0.1964,1.0
+proposed_k10_s1,soft B=5,5,5,gate,61,24.126,0.1321,0.653
+proposed_k10_s1,soft B=10,10,10,gate,98,23.697,0.1464,0.692
+proposed_k10_s1,soft B=20,20,20,gate,142,23.231,0.1602,0.751
+proposed_k10_s1,soft B=50,50,50,gate,184,23.229,0.1966,0.797
+proposed_k10_s1,"A(5), g(50)",50,5,gate,61,22.984,0.1486,0.938
+proposed_k10_s1,"A(50), g(5)",5,50,gate,184,24.126,0.1737,0.397
+proposed_k10_s1,"A(5), g=1",5,5,ones,61,22.737,0.1522,1.0
+proposed_k10_s1,"A(50), g=1",50,50,ones,184,23.803,0.2323,1.0
+proposed_k10_s2,soft B=5,5,5,gate,61,24.989,0.128,0.684
+proposed_k10_s2,soft B=10,10,10,gate,98,24.991,0.1364,0.701
+proposed_k10_s2,soft B=20,20,20,gate,142,24.924,0.1443,0.732
+proposed_k10_s2,soft B=50,50,50,gate,184,25.212,0.1815,0.835
+proposed_k10_s2,"A(5), g(50)",50,5,gate,61,24.811,0.1458,0.952
+proposed_k10_s2,"A(50), g(5)",5,50,gate,184,25.035,0.1489,0.425
+proposed_k10_s2,"A(5), g=1",5,5,ones,61,24.728,0.1493,1.0
+proposed_k10_s2,"A(50), g=1",50,50,ones,184,25.15,0.2358,1.0

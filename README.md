@@ -1,173 +1,143 @@
-# Bandwidth-Conditioned Structural Gating for Real-Time Learned Image Compression in 6G-Enabled Intelligent Transportation Systems
+# Bandwidth-Conditioned Structural Gating (BCSG) for Real-Time Learned Image Compression
 
-An end-to-end reproducible PyTorch implementation of the research paper:
-> **Bandwidth-Conditioned Structural Gating for Real-Time Learned Image Compression in 6G-Enabled Intelligent Transportation Systems**  
-> *Authors: T. Jeslin¹, B. Pradheep T Rajan², Jaswinder Singh³, Toran Verma⁴*  
-> ¹ Universal College of Engineering & Technology, Vallioor, India  
-> ² Francis Xavier Engineering College, Tirunelveli, Tamil Nadu, India  
-> ³ Chitkara University Institute of Engineering and Technology, Punjab, India  
-> ⁴ University Teaching Department, CSVTU Bhilai, India  
-> **Corresponding Author:** `jeslint010@gmail.com`
+Code for the manuscript *"Bandwidth-Conditioned Structural Gating for Real-Time Learned Image Compression in
+6G-Enabled Intelligent Transportation Systems"* (T. Jeslin, B. Pradheep T Rajan, Jaswinder Singh, Toran Verma).
 
----
+Every number produced by this repository is computed from (i) checkpoints written by `train.py` together with their
+training logs and (ii) byte strings written by a real range coder, decoded back and used for reconstruction.
+There are no reference values, fallback branches or perturbations; `scripts/verify_results.py` checks this.
+The audit of the first public version is in `docs/REVISION_NOTES.md`.
 
-## 📌 Abstract & Highlights
+## 1. Installation
 
-Learned image compression (LIC) achieves competitive rate–distortion performance through end-to-end optimization, but conventional methods typically optimize distortion independently of real-time communication constraints. In 6G-enabled Intelligent Transportation Systems (ITS), wireless bandwidth fluctuates rapidly, and excessive transmission delays can compromise downstream visual perception and safety.
+```bash
+python3.13 -m venv venv && . venv/bin/activate
+pip install -r requirements.txt             # CPU; for CUDA install the same torch version from download.pytorch.org first
+bash scripts/build_vtm.sh 8                 # VVC Intra baseline (VTM-23.5, needs cmake + a C++17 compiler)
+git clone https://github.com/hytu99/MSINN-VRLIC third_party/MSINN-VRLIC          # official MSINN-VRLIC code
+# official MSINN-VRLIC weights (Google Drive links in its README) -> weights/msinn/msinn_anchor8.pth.tar, msinn_anchor12.pth.tar
+# YOLOv8n COCO weights -> weights/yolov8n.pt  (https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt)
+for t in tests/test_*.py; do PYTHONPATH=$PWD python $t; done                    # unit tests (or: pytest tests)
+```
+Environment variables: `BCSG_CKPT`, `BCSG_RESULTS`, `BCSG_LOGS` (output folders), `BCSG_DEVICE` (auto|cpu|cuda),
+`BCSG_TIMING` (auto|measured|table1|<csv>, Sec. 5 below), `BCSG_VTM_DIR`, `BCSG_MSINN_DIR`, `BCSG_WEIGHTS`, `BCSG_TRACE_DIR`.
 
-This framework introduces a **bandwidth-conditioned learned image compression system** that incorporates communication awareness directly into the encoder through a differentiable structural gating mechanism:
-- **Structural Modulation**: Modulates channel-wise latent capacity prior to quantization and entropy coding as a continuous function of available bandwidth $B$.
-- **Latency Violation Reduction**: At 5 Mbps, reduces the latency violation rate from **58%** (static baseline) to **21%** (a 64–67% reduction vs static, and 42–45% vs hard truncation), at a modest BD-Rate overhead of only **+1.8%** relative to the Transformer LIC anchor.
-- **Budgeted Channel Packing (BCP)**: Enforces an optional rate-capped inference mode (Proposition 3) achieving **0% latency violations** across all evaluated bandwidths.
-- **Perception Robustness**: Downstream YOLOv8 object detection is better preserved, gaining **+3.9 mAP** (9.5% relative improvement) over static compression at 5 Mbps.
-- **Linear Computational Scaling**: Encoding latency scales near-linearly ($R^2 = 0.999$) with active channel dimensionality from **6.2 ms** (5 Mbps) to **14.2 ms** (50 Mbps).
+## 2. Data (`scripts/download_data.py`)
 
----
-
-## 📐 Mathematical Formulation
-
-### 1. Latency Contract (Section 3.3, Table 1)
-For real-time 6G ITS deployment, total system latency must satisfy:
-$$T_{\text{total}} = T_{\text{enc}}(B) + T_{\text{tx}} + T_{\text{dec}} \le T_{\text{max}} = 50.0 \text{ ms}$$
-where:
-- $T_{\text{enc}}(B) \in [6.2, 14.2]\text{ ms}$ (measured on NVIDIA RTX 4090, GPU-synchronized, Table 1).
-- $T_{\text{dec}} = 19.4\text{ ms}$.
-- Transmission delay $T_{\text{tx}} = S(\hat{z}) / B(t)$, with $B(t)$ in bits/ms ($\text{Mbps} \times 1000$) and $S(\hat{z}) = \text{bpp} \times H \times W$ bits.
-
-| Bandwidth (Mbps) | $T_{\text{enc}}(B)$ (ms) | $T_{\text{dec}}$ (ms) | Transmission budget (ms) | $S_{\max}(B)$ (bits) | $S_{\max}(B)$ (bpp, 512×512) |
-|---|---|---|---|---|---|
-| **5 Mbps** | 6.2 | 19.4 | 24.4 | 122,000 | 0.465 |
-| **10 Mbps** | 8.4 | 19.4 | 22.2 | 222,000 | 0.847 |
-| **20 Mbps** | 11.6 | 19.4 | 19.0 | 380,000 | 1.450 |
-| **50 Mbps** | 14.2 | 19.4 | 16.4 | 820,000 | 3.128 |
-
-### 2. Bandwidth-Conditioned Structural Gating (Section 4.2)
-- Gating coefficient:
-  $$g_i(B) = \sigma(\kappa(\alpha_i - \tau(B)))$$
-  with $\kappa = 10.0$ and $\alpha_i \sim \mathcal{N}(0, 0.1^2)$ ($D = 192$ channels).
-- Threshold function:
-  $$\tau(B) = \tau_{\max} - (\tau_{\max} - \tau_{\min}) \cdot \frac{B - B_{\min}}{B_{\max} - B_{\min}}$$
-  where $B_{\min} = 2.0\text{ Mbps}, B_{\max} = 50.0\text{ Mbps}, \tau_{\min} = 0.2, \tau_{\max} = 0.8$.
-- Effective latent dimensionality:
-  $$D_{\text{eff}}(B) = \sum_{i=1}^D \mathbb{I}(g_i(B) > 0.5)$$
-
-### 3. Unified Multi-Objective Objective (Section 3.5, Eq. 9)
-$$\mathcal{L}_{\text{total}} = D(x, \hat{x}) + \lambda R(\hat{z}) + \alpha L_{\text{comm}} + \beta L_{\text{task}}$$
-where:
-- $\lambda = 0.01$ (Rate-distortion trade-off)
-- $\alpha = 0.1$ (Communication-aware penalty weight, $L_{\text{comm}} = \max(0, T_{\text{total}} - T_{\max})$)
-- $\beta = 0.1$ (Downstream task perception loss, $L_{\text{task}} = \|y - \hat{y}\|_2^2$)
-
-### 4. Budgeted Channel Packing (BCP) (Section 4.5.1, Proposition 3)
-Enforces a conditional latency bound by greedily activating channels in order of learned importance $\alpha_i$ until the cumulative calibrated rate meets the bit budget:
-$$S_{\max}(B, x) = B(t)(T_{\max} - T_{\text{enc}}(B) - T_{\text{dec}}) - S_{\text{hdr}} - S_z(x)$$
-with calibrated rate upper bound $\hat{r}_i(x) = (1+\delta) r_i^{\text{pred}}(x)$ using safety factor $1+\delta = 1.08$ (Table 10).
-
----
-
-## 🏗️ Architecture Overview (Table 3 & Table 4)
-
-- **Encoder**: 4 downsampling stages ($128 \to 128 \to 192 \to 192$ channels) with $5 \times 5$ strided convolutions, residual blocks with GDN, and window-based multi-head self-attention blocks (window size $8 \times 8$, 4 heads) at stages 3 and 4.
-- **Hyperprior**: Scale hyperprior with hyper-encoder ($3+3$ layers, 128 channels) computed from the **ungated latent** $z$ (Proposition 4).
-- **Decoder**: Symmetric transposed $5 \times 5$ convolutions, inverse GDN, residual blocks, window attention, and sigmoid reconstruction $\to 3 \times H \times W \in [0, 1]$.
-- **Total Parameters**: ~8.3 million parameters.
-
----
-
-## 📊 Summary of Manuscript Tables (Tables 1–21)
-
-| Table | Description | Key Result |
+| Set | Source | Use |
 |---|---|---|
-| **Table 1** | Latency budget ($T_{\max}=50$ ms) | $S_{\max} = 122\text{k bits}$ at 5 Mbps ($0.465$ bpp) |
-| **Table 2** | Training configuration | Adam lr=$1\times 10^{-4}$, 300 epochs, $\lambda=0.01, \alpha=0.1, \beta=0.1$ |
-| **Table 3** | Architecture summary | ~8.3M parameters, $D=192$, scale hyperprior |
-| **Table 4** | Data flow tensor shapes | Input $3\times 512\times 512 \to$ Latent $192\times 32\times 32$ |
-| **Table 5** | Inference runtime | $6.2\text{ ms}$ (5M) to $14.2\text{ ms}$ (50M); 39.1 to 29.8 FPS |
-| **Table 6** | Kodak R-D comparison | Proposed +1.8% BD-Rate vs Transformer LIC anchor |
-| **Table 7** | CLIC validation | Proposed +2.0% BD-Rate, 23% violation at 5 Mbps |
-| **Table 8** | Latency violations across bandwidth | Soft Gate: 21% @ 5M, 14% @ 10M, 6% @ 20M, 1% @ 50M; BCP: 0% |
-| **Table 9** | Soft Gate vs BCP at 5 Mbps | Soft: 21% viol, 33.4 dB; BCP: 0% viol, 31.8 dB |
-| **Table 10**| Assumption (C1) validation | Calibrated safety factor $1+\delta = 1.08$ |
-| **Table 11**| Conventional codecs | JPEG, JP2K, WebP meet 50ms contract but suffer lower R-D/mAP |
-| **Table 12**| Computational scaling | Active channels vs $T_{\text{enc}}$ yields $R^2 = 0.999$ |
-| **Table 13**| Entropy consistency | Range coder MAPE averages 3.1% (< 3.5%) |
-| **Table 14**| Per-image bitstream size | Mean bpp: 0.23 (5M) to 1.05 (50M) |
-| **Table 15**| Nested active-channel sets | 100% nested inclusion across bandwidths |
-| **Table 16**| Gating strategy stability | Soft Gating PSNR var 1.38 vs 2.41 for hard truncation ($p=0.003$) |
-| **Table 17**| Comprehensive ablations | Proposed +1.8% BD-Rate, 21% viol, 45.1 mAP |
-| **Table 18**| 5G vehicular trace evaluation | Soft: 19% viol, 34.1 dB, 44.6 mAP; BCP: 0% viol |
-| **Table 19**| Bandwidth error sensitivity | Evaluated for $e \in [-20\%, +20\%]$ and delays $\{1, 3\}$ frames |
-| **Table 20**| BDD100K object detection | Proposed 45.1 mAP @ 5M (+3.9 points / 9.5% gain over static) |
-| **Table 21**| Off-the-shelf baseline detection | Reference mAP for Fast Checkerboard and MSINN |
+| BDD100K images | public HF mirror of the official 100k images (`karthik789338/BDD100K-Images`) | train / held-out / calibration / test |
+| BDD100K val detection labels | FiftyOne export (`dgural/bdd100k`) | detection metrics (Table 19) |
+| BDD100K **train** detection labels | official site, registration required (bdd-data.berkeley.edu) → `data/labels/bdd100k_labels_images_train.json` | detector fine-tune only |
+| Kodak (24), CLIC 2020 pro-valid (41) | r0k.us, ETH | RD comparison |
+| 5G driving traces | Raca et al. 2020, github.com/uccmisl/5Gdataset | Tables 17–18 |
 
----
+Splits (disjoint, sorted file names, written to `data/bdd100k/splits.json`):
 
-## 📈 Paper Figures (Figures 1–10)
-
-The reproduction suite produces all 10 figures matching the published manuscript:
-1. `figures/figure1_system_architecture.png`: End-to-end framework diagram.
-2. `figures/figure2_rd_curves.png`: Rate-distortion curves (PSNR vs bpp on Kodak).
-3. `figures/figure3_latency_risk_map.png`: Latency violation risk heatmap.
-4. `figures/figure4_complexity_scaling.png`: Measured encoding time vs active channels ($R^2 = 0.999$).
-5. `figures/figure5_per_image_rate_statistics.png`: Mean ± std bpp vs active channels.
-6. `figures/figure6_structural_adaptation_stability.png`: Stability curve (Soft gating vs Hard truncation).
-7. `figures/figure7_dynamic_bandwidth_stress_test.png`: 4-panel dynamic stress test over time.
-8. `figures/figure8_latency_cdf_5mbps.png`: Latency CDF at 5 Mbps (Static, Hard Trunc, Soft Gate, BCP).
-9. `figures/figure9_perception_efficiency.png`: Perception efficiency (mAP per Mbps) across bandwidths.
-10. `figures/figure10_qualitative_perception.png`: Qualitative perception comparison at 5 Mbps with detector overlays.
-
----
-
-## 🚀 Installation & Setup
+| | `--full` (manuscript, Sec. 5.2) | default (released CPU results) |
+|---|---|---|
+| train | all official train images except held-out and calibration (≈64,900) | 3,000 (train_001–003) |
+| held-out (model selection) | 5,000 (train_005) | 200 |
+| calibration (BCP δ, hard-truncation order) | 100 (train_004) | 100 |
+| test (evaluation set) | the whole official val split, 10,000 images, resized to 512×512 | first 200 val images |
 
 ```bash
-pip install -r requirements.txt
+python scripts/download_data.py --full && python scripts/download_data.py --labels --traces
 ```
 
----
+## 3. Reproducing everything
 
-## 💻 Reproducible Execution Commands
-
-### 1. One-Click Master Pipeline
-Run all stages (data verification, evaluation, ablations, and figure generation):
 ```bash
-python main.py --mode all
+FULL=1 ./run_all.sh       # manuscript protocol (configs/experiments_full.json) on a CUDA GPU
+REDUCED=1 ./run_all.sh    # same, 112,500 steps per run (configs/experiments_reduced.json)
+./run_all.sh              # released CPU results (configs/experiments.json, first-revision architecture pinned)
 ```
-
-### 2. Paper Evaluation Suite
-Run evaluation on Kodak, CLIC, and BDD100K benchmarks:
+Seeds: every configuration is trained with seeds 0, 1, 2 (`--seed` sets torch / numpy / data-order seeds);
+tables report mean ± sample std over the three independently trained models.
+Training settings (Table 2): Adam, lr 1e-4, batch 8, random 256×256 crops, 300 epochs of the training split
+(`--epochs 300`; steps = ⌈300·N/8⌉), λ per operating point (OP-A 0.01, OP-B 0.001), α = 0.1, β = 0.1
+(frozen YOLOv8n, `--detector`), model selection on the held-out set. Single run, by hand:
 ```bash
-python eval.py --dataset kodak
-python eval.py --dataset clic
-python eval.py --dataset both
+python train.py --name proposed_l0.001_k10_s0 --lmbda 0.001 --alpha 0.1 --beta 0.1 --detector weights/yolov8n_bdd100k.pt \
+       --epochs 300 --n_val 5000 --data_mode stream --seed 0 --device cuda
 ```
 
-### 3. Ablation Studies (Section 6.5)
-Run gating strategies, dynamic stress test, and BCP rate-capped evaluation:
-```bash
-python ablations.py
-```
+### Table / figure → command
 
-### 4. Reproduce All 10 Paper Figures
-Generate publication-quality PNG plots in `figures/`:
-```bash
-python generate_figures.py
-```
+| Output | Command (after training) | Result files |
+|---|---|---|
+| Table 1 (latency contract), S_max | `bcsg/latency.py`, `tests/test_latency_budget.py` | – |
+| Tables 5 / 12 (timing, 20 warm-ups, 50 runs) | `python scripts/timing.py 8 --device cuda` (and `--device cpu`) | `<results>/tables/timing_<dev>.csv` |
+| Tables 6–7, Fig. 2 (RD, BD-rate) | `python scripts/run_eval_queue.py --config <cfg>` → `make_tables.py`, `make_figures.py` | `<results>/per_image/<run>__{kodak,clic,bdd100k}.csv` |
+| Tables 8–10, 13–15, A2–A3, Fig. 8 | same | same + `<results>/calibration/<run>.json` |
+| Table 11 (conventional codecs: JPEG, JPEG2000, WebP, AVIF, VVC Intra) | `python scripts/conventional_codecs.py` | `conventional__<ds>.csv` |
+| Learned baselines (MSINN-VRLIC gain-unit RC; Fu et al.) | `python scripts/baselines_eval.py --baseline msinn` | `baseline_<name>__<ds>.csv` |
+| Table 16, Fig. 7 (dynamic B(t)) | `python scripts/dynamic_bandwidth.py <A\|B> <seed> --msinn` | `dynamic__op<op>_seed<s>.csv` |
+| Table 17 (5G traces, scaled / unscaled) | `python scripts/trace_eval.py --op B --seed <s> [--unscaled] --conventional jpeg2000 --detector <w>` | `trace__<tag>.csv`, `tables/trace_summary__<tag>.csv` |
+| Table 18 (estimate error / delay) | `python scripts/trace_eval.py --op B --seed <s> --est_err ±0.1/±0.2` / `--delay 1/3` | same |
+| Table 19, perception figure | `python scripts/detection_finetune.py`; `python scripts/detection_eval.py --runs ...`; `python scripts/plot_perception.py` | `tables/detection__<tag>.csv`, `figures/fig_perception_*.png` |
+| Ablations (κ 5/20, no L_comm, proportional map, trained hard truncation, decoder fix) | part of the configs (`evaluate.ABLATION_PREFIXES`) | per-image CSVs |
+| All tables / figures | `python make_tables.py && python make_figures.py && python scripts/verify_results.py` | `<results>/RESULTS.md`, `<results>/figures` |
 
-### 5. Dataset Splits (Section 5.2)
+## 4. Model (Sec. 4) and where it is implemented
 
-| Dataset          | Train  | Val    | Test |
-|:-----------------|-------:|-------:|-----:|
-| Kodak            | 0      | 0      | 24   |
-| BDD100K          | 65,000 | 10,000 | 0    |
-| BDD100K held-out | —      | 5,000  | —    |
-| CLIC             | 0      | 0      | 41   |
+* `bcsg/layers.py` – 8×8 window attention (Swin): regular block followed by a shifted block (shift 4, cyclic shift
+  with region mask; padding keys masked), MLP ratio 4.
+* `bcsg/models.py` – hybrid CNN–Transformer encoder/decoder (M = 192 latent channels), scale hyperprior, gate.
+  `--gating soft` (proposed), `none` (static Transformer LIC), `hard` (trained hard truncation, ablation);
+  `--arch balle` is the Ballé-2018 hyperprior baseline.
+* `bcsg/gating.py` – g_i(B) = σ(κ(α_i − τ(B))) (Eq. 27), τ(B) linear between τ_max = 0.8 at B_min = 2 Mbps and
+  τ_min = 0.2 at B_max = 50 Mbps (Eq. 31), D_eff(B) = #{i : g_i(B) > 0.5} = #{i : α_i > τ(B)} from the learned α
+  (Eq. 32); α_i initialised U(τ_min, τ_max). `--tau_mode proportional` (D_eff = round(D·B/B_max)) is the ablation;
+  `schedule` reproduces the first revision.
+* `bcsg/task.py` – L_task (Eq. 8): MSE between the frozen YOLOv8n detection-head outputs (class logits and box
+  distribution, all three levels) of the original and of the reconstruction, input resized to 640.
+* `bcsg/codec.py` – real bitstreams (constriction range coder), BCP mode; `bcsg/latency.py` – latency contract.
 
-### 6. Model Training (BDD100K split per Section 5.2 & Table 2)
-```bash
-python train.py --model_type proposed --dataset bdd100k --epochs 300 --batch_size 8 --lr 1e-4
-```
-For quick verification:
-```bash
-python train.py --model_type proposed --dataset synthetic --epochs 2 --batch_size 2 --max_steps 5
-```
+Parameter counts (this code, `sum(p.numel())`): proposed 7,468,675; static Transformer LIC 7,468,483;
+Ballé hyperprior 5,068,163.
+
+### Bitstream container (Sec. 4.4)
+
+| Field | Bits | Modes |
+|---|---|---|
+| H, W (image size) | 16 + 16 | all |
+| bandwidth index B̃ = idx · 0.25 Mbps, idx = ⌊4B⌋ clipped to 0..255 | 8 | soft, hard, BCP |
+| number of coded channels k | 8 | BCP |
+| n_y (32-bit words of the hyper-latent stream) | 32 | all |
+| hyper-latent stream, then latent stream (32-bit words) | 32·n | all |
+
+Header + length field: 64 bits (static), 72 (soft / hard), 80 (BCP). The decoder recomputes the active set from
+B̃ and the learned α (soft) or reads k (BCP). Range coder: constriction queue coder, 32-bit words, 24-bit
+probability precision, quantized Gaussian with symbols clipped to ±2047 (the number of clipped symbols is recorded in
+every result row as `n_clip`; it is 0 in all 41,076 rows of the released results).
+
+## 5. Measurement definitions
+
+* Size S = 8 × length of the coded file (header, length field, both streams incl. word padding).
+* Latency T = T_enc(B) + S / (1000·B) + T_dec, violation if T > 50 ms. Timing model: **measured** GPU times
+  (`scripts/timing.py`, CUDA-synchronised, batch 1, 20 warm-ups, mean of 50 runs) whenever
+  `<results>/tables/timing_cuda.csv` exists, otherwise the Table-1 constants; the source is stored in every row
+  (`timing_source`, `t_enc_ms`, `t_dec_ms`). Training uses the Table-1 contract in L_comm.
+* Deployment modes: static, hard truncation (inference-only top-k on the static model, k(B) = D_eff(B) of the
+  paired proposed model), soft, soft + EMA smoothing of the bandwidth (ρ = 0.7), BCP, BCP with δ = 0.
+* Conventional codecs and external learned baselines use their own measured encode / decode times.
+
+## 6. Checkpoints
+
+Trained checkpoints are not stored in git. Regenerate them with the commands of Sec. 3 (each run writes
+`<ckpt>/<run>/{best.pt,last.pt,train_log.csv,config.json,DONE.json}`; `last.pt` contains optimizer and RNG state,
+`--resume` continues a run). Released checkpoint archive: **[link to be added at publication: <ARCHIVE_URL>]**
+(SHA-256 sums in the archive). `scripts/verify_results.py` cross-checks each checkpoint against its log.
+
+## 7. Known limitations of the baselines
+
+* Fu et al. (TIP 2024): no public code or weights could be located; `bcsg/baselines/fast_checkerboard.py` loads
+  the authors' model if supplied and otherwise refuses (no numbers are produced without it).
+* VVC Intra uses VTM-23.5 (all-intra configuration, QP 22–47); its encoder takes tens of seconds per 512×512 frame
+  on a CPU, so the trace replay evaluates VVC on 30 frames per trace.
+
+## 8. Licence / data terms
+
+BDD100K, Kodak, CLIC and the 5G traces are downloaded from their public sources and are subject to their own
+terms; they are not redistributed with this code.

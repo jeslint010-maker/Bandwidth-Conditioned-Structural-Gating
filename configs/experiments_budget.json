@@ -1,0 +1,220 @@
+{
+ "common": {
+  "tau_mode": "linear",
+  "tau_min": 0.2,
+  "tau_max": 0.8,
+  "b_min": 2.0,
+  "b_max": 50.0,
+  "alpha_init": "auto",
+  "train_mask": "st",
+  "hard_mapping": "proportional",
+  "mlp_ratio": 4,
+  "shift": 4,
+  "gate_type": "soft",
+  "task_res": 640,
+  "steps": 112500,
+  "batch": 8,
+  "crop": 256,
+  "lr": 0.0001,
+  "threads": 4,
+  "val_every": 5000,
+  "n_val": 64,
+  "data_mode": "cache",
+  "workers": 4,
+  "device": "cuda"
+ },
+ "note": "Training runs reported in the revised manuscript (second revision), actually executed (1x NVIDIA RTX 4090, Dec 2026): 3,000 BDD100K training images (default split), 112,500 steps = 300 epochs, batch 8, 256x256 crops, model selection on 64 held-out images every 5,000 steps, beta = 0 (no L_task), L_comm with the Table-1 timing constants. Generated from the config.json of every trained run. pilot runs (12,000 steps) were used only to choose dec_cond. Run with BUDGET=1 ./run_all.sh.",
+ "runs": [
+  {
+   "name": "fix_none_l0.001_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "hyperprior_l0.001_s0",
+   "arch": "balle",
+   "gating": "none",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_k10_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "inv",
+   "lmbda": 0.01,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k10_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k10_s1",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "proposed_l0.001_k10_s2",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "proposed_l0.001_k20_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 20.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k20_s1",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 20.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "proposed_l0.001_k5_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 5.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "proposed_l0.001_k5_s1",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 5.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "soft_nocomm_l0.001_s0",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "static_l0.001_s0",
+   "arch": "hybrid",
+   "gating": "none",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  },
+  {
+   "name": "static_l0.001_s1",
+   "arch": "hybrid",
+   "gating": "none",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 1
+  },
+  {
+   "name": "static_l0.001_s2",
+   "arch": "hybrid",
+   "gating": "none",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.001,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 2
+  },
+  {
+   "name": "static_l0.01_s0",
+   "arch": "hybrid",
+   "gating": "none",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.01,
+   "alpha": 0.0,
+   "beta": 0.0,
+   "seed": 0
+  }
+ ],
+ "pilot_runs": [
+  {
+   "name": "pilot_inv",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "inv",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0,
+   "steps": 12000
+  },
+  {
+   "name": "pilot_none",
+   "arch": "hybrid",
+   "gating": "soft",
+   "kappa": 10.0,
+   "dec_cond": "none",
+   "lmbda": 0.001,
+   "alpha": 0.1,
+   "beta": 0.0,
+   "seed": 0,
+   "steps": 12000
+  }
+ ]
+}

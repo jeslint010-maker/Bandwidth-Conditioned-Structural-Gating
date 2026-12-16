@@ -1,0 +1,6 @@
+run,mode,B,active_channels,t_enc_ms_mean,t_enc_ms_std,t_dec_ms_mean,t_dec_ms_std,threads
+proposed_k10_s0,soft,5.0,61,182.81,99.73,199.46,35.36,8
+proposed_k10_s0,soft,10.0,98,179.53,24.96,217.38,39.72,8
+proposed_k10_s0,soft,20.0,142,175.85,20.6,211.22,20.86,8
+proposed_k10_s0,soft,50.0,184,248.83,91.19,262.21,51.82,8
+static_l0.01_s0,static,5.0,192,304.44,157.4,328.88,153.15,8

@@ -1,0 +1,23 @@
+msinn_vrlic: median T_enc 140.1 ms, T_dec 167.5 ms (cuda)
+            actual_bpp    psnr  violation
+mode  B                                  
+fixed 5.0        0.532  41.919        1.0
+      10.0       0.532  41.919        1.0
+      20.0       0.532  41.919        1.0
+      50.0       0.532  41.919        1.0
+rc    5.0        0.092  31.847        1.0
+      10.0       0.092  31.847        1.0
+      20.0       0.092  31.847        1.0
+      50.0       0.092  31.847        1.0 
+-> results_full/per_image/baseline_msinn_vrlic__bdd100k.csv
+            actual_bpp    psnr  violation
+mode  B                                  
+fixed 5.0        0.844  37.820        1.0
+      10.0       0.844  37.820        1.0
+      20.0       0.844  37.820        1.0
+      50.0       0.844  37.820        1.0
+rc    5.0        0.134  28.916        1.0
+      10.0       0.134  28.916        1.0
+      20.0       0.134  28.916        1.0
+      50.0       0.134  28.916        1.0 
+-> results_full/per_image/baseline_msinn_vrlic__kodak.csv

@@ -36,3 +36,10 @@ figures/
 # OS
 .DS_Store
 Thumbs.db
+
+# external tools / weights / downloaded data
+third_party/
+weights/
+checkpoints_full/
+results_full/
+logs_full/

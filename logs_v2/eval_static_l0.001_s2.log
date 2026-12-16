@@ -1,0 +1,4 @@
+[static_l0.001_s2] timing model: TimingModel(measured:timing_cuda.csv:proposed_l0.001_k10_s0:cuda:NVIDIA GeForce RTX 4090: T_enc={5.0: 16.71, 10.0: 18.11, 20.0: 18.78, 50.0: 25.38}, T_dec=28.01)
+[static_l0.001_s2] bdd100k: 200 images in 85s
+[static_l0.001_s2] kodak: 24 images in 14s
+[static_l0.001_s2] clic: 41 images in 74s

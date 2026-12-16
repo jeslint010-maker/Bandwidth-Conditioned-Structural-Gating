@@ -1,0 +1,337 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '~/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+train 6500 labelled images
+val 500 labelled images
+detection test images: 3000
+Ultralytics 8.4.231 🚀 Python-3.11.10 torch-2.4.1+cu124 CUDA:0 (NVIDIA GeForce RTX 4090, 24083MiB)
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=data/bdd100k_yolo_valsplit/data.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=640, iou=None, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=None, mixup=0.0, mode=train, model=weights/yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolov8n_bdd100k, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=weights/runs, quantize=None, rect=False, resume=False, retina_masks=True, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=weights/runs/yolov8n_bdd100k, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, tile=False, tile_overlap=0.2, time=None, tracker=ultralytics-tracker.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=6, workspace=None
+
+[KDownloading https://ultralytics.com/assets/Arial.ttf to '~/.config/Ultralytics/Arial.ttf': 21% ━━╸───────── 160.0/755.1KB 1.5MB/s 0.1s<0.4s
+[KDownloading https://ultralytics.com/assets/Arial.ttf to '~/.config/Ultralytics/Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 3.9MB/s 0.2s
+Overriding model.yaml nc=80 with nc=10
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]             
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]                
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]             
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]               
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]                 
+ 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]                  
+ 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]                 
+ 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]                 
+ 22        [15, 18, 21]  1    753262  ultralytics.nn.modules.head.Detect           [10, 16, None, [64, 128, 256]]
+Model summary: 129 layers, 3,012,798 parameters, 3,012,782 gradients, 8.2 GFLOPs
+
+Remapped 7/10 cls head rows from pretrained weights by class name
+Transferred 355/355 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mAMP: [0mrunning Automatic Mixed Precision (AMP) checks...
+[34m[1mAMP: [0mchecks passed ✅
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 652.0±240.9 MB/s, size: 66.2 KB)
+
+[34m[1mtrain: [0mNew cache created: data/bdd100k_yolo_valsplit/labels/train.cache
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 467.3±153.5 MB/s, size: 56.8 KB)
+
+[34m[1mval: [0mNew cache created: data/bdd100k_yolo_valsplit/labels/val.cache
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and determining best 'optimizer' and 'lr0' automatically... 
+[34m[1moptimizer:[0m AdamW(lr=0.000714, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Using 6500 train, 500 val images for fraction=1.0 at imgsz=640
+Using 6 dataloader workers
+Logging results to [1mweights/runs/yolov8n_bdd100k[0m
+Starting training for 50 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       1/50      2.03G      2.094      4.086      1.339        571        640: 0% ──────────── 0/407  2.6s
+
+                   all        500       9082      0.546      0.226       0.25       0.14
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082       0.47      0.284      0.277      0.152
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.419      0.285       0.28      0.144
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.445       0.28      0.287      0.155
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.476      0.299      0.314      0.171
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.562      0.327       0.33      0.175
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.566       0.31      0.307       0.16
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.448      0.311      0.316       0.17
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082       0.59      0.306      0.326      0.172
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.443        0.3      0.331      0.177
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      11/50      2.81G      1.496     0.8941     0.9662        581        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.611      0.315      0.346      0.185
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.485      0.329      0.347      0.183
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082       0.44      0.342       0.33      0.175
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.513      0.334      0.336      0.182
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.569      0.353      0.351      0.188
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      16/50      2.81G      1.474     0.9588     0.9736        617        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.474      0.326      0.353      0.195
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.508      0.311       0.34      0.186
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      18/50      2.81G      1.337      0.897     0.9931        385        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.606      0.353      0.365      0.196
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082       0.61      0.341      0.359      0.201
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      20/50      2.81G      1.453     0.9116      1.001        456        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082       0.59      0.324       0.35       0.19
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      21/50      2.81G      1.458      0.799     0.9645        582        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.517      0.309      0.351       0.19
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.666      0.311      0.359      0.197
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      23/50      2.81G      1.348     0.7807     0.9775        401        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.493      0.334      0.358      0.191
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.639      0.338      0.368      0.202
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.606      0.343      0.376      0.204
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      26/50      2.96G      1.626     0.9921      0.969        562        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.603      0.362      0.382      0.204
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.614      0.356      0.378      0.206
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      28/50      3.12G      1.451     0.8665     0.9537        492        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.658      0.335      0.375      0.197
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      29/50      3.12G      1.309     0.7881     0.9609        437        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082       0.64      0.341      0.379      0.208
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      30/50      3.12G      1.375     0.8252     0.9158        528        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.639       0.36      0.391       0.21
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.598      0.356      0.383       0.21
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.619      0.358      0.386      0.211
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.632       0.35      0.389      0.218
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      34/50      3.12G      1.392     0.7883     0.9378        543        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.663      0.342      0.393      0.217
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      35/50      3.12G      1.419     0.8243     0.9406        598        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.589      0.381       0.39      0.215
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.596      0.353      0.383      0.211
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082       0.61      0.382      0.399      0.218
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.653      0.352      0.387      0.208
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.605      0.366      0.384      0.206
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      40/50      3.12G       1.53     0.8849     0.9342        546        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.608      0.381      0.393      0.217
+Closing dataloader mosaic
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      41/50      3.12G      1.382     0.8799     0.9498        308        640: 0% ──────────── 0/407  0.9s
+
+                   all        500       9082      0.607       0.35      0.381       0.21
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.624      0.362      0.389      0.212
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      43/50      3.12G      1.409     0.7598     0.9196        284        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.626      0.367      0.394      0.214
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.614       0.38      0.391      0.212
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082       0.63      0.365      0.395      0.216
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.626      0.367      0.396      0.215
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.609      0.375      0.394      0.216
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      48/50      3.12G      1.387     0.7891     0.9067        292        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.632      0.362      0.393      0.217
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      49/50      3.12G      1.296     0.8016     0.9172        230        640: 0% ──────────── 0/407  0.1s
+
+                   all        500       9082      0.636      0.367      0.398      0.218
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+                   all        500       9082      0.637      0.367      0.402      0.218
+
+50 epochs completed in 0.644 hours.
+Optimizer stripped from weights/runs/yolov8n_bdd100k/weights/last.pt, 6.5MB
+Optimizer stripped from weights/runs/yolov8n_bdd100k/weights/best.pt, 6.5MB
+
+Validating weights/runs/yolov8n_bdd100k/weights/best.pt...
+Ultralytics 8.4.231 🚀 Python-3.11.10 torch-2.4.1+cu124 CUDA:0 (NVIDIA GeForce RTX 4090, 24083MiB)
+Model summary (fused): 73 layers, 3,134,894 parameters, 0 gradients, 8.6 GFLOPs
+
+                   all        500       9082      0.632      0.368      0.402      0.218
+Speed: 0.1ms preprocess, 0.8ms inference, 0.0ms loss, 2.6ms postprocess per image
+detector -> weights/yolov8n_bdd100k.pt

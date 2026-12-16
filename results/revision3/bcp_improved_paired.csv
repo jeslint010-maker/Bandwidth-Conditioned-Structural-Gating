@@ -1,0 +1,41 @@
+dataset,A,B_ref,Mbps,n_pairs,dPSNR_mean,A_better_frac,p_t_PSNR,dMSSSIM_mean,p_t_MSSSIM,viol_A_only,viol_ref_only,p_McNemar_exact
+bdd100k,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",5.0,600,+1.466,0.91,1.6e-151,+0.0067,1.8e-231,0,0,1
+bdd100k,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",5.0,600,+1.692,1.00,1.3e-205,+0.0019,1.1e-18,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),5.0,600,-0.007,0.23,5.2e-08,-0.0000,1.0e-05,0,7,0.016
+bdd100k,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),5.0,600,+0.219,0.77,3.1e-40,-0.0049,2.2e-97,0,7,0.016
+bdd100k,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),5.0,600,+0.226,0.77,2.5e-42,-0.0048,1.3e-97,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",10.0,600,+1.797,1.00,0.0e+00,+0.0051,1.7e-179,0,0,1
+bdd100k,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",10.0,600,+2.187,1.00,0.0e+00,+0.0049,8.1e-182,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),10.0,600,-0.001,0.23,7.4e-04,-0.0000,3.5e-02,0,5,0.062
+bdd100k,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),10.0,600,+0.389,0.94,1.0e-99,-0.0002,5.5e-06,0,5,0.062
+bdd100k,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),10.0,600,+0.390,0.93,1.1e-99,-0.0002,6.6e-06,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",20.0,600,+1.441,0.99,7.3e-285,+0.0024,2.1e-86,0,0,1
+bdd100k,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",20.0,600,+1.753,0.99,3.5e-238,+0.0025,8.5e-84,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),20.0,600,-0.000,0.20,4.7e-03,-0.0000,3.8e-02,0,6,0.031
+bdd100k,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),20.0,600,+0.312,0.92,8.6e-71,+0.0001,1.1e-02,0,6,0.031
+bdd100k,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),20.0,600,+0.312,0.91,6.5e-71,+0.0001,1.1e-02,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",50.0,600,+1.378,0.97,2.7e-219,+0.0014,6.7e-40,0,0,1
+bdd100k,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",50.0,600,+1.552,0.97,1.7e-202,+0.0014,7.0e-39,0,0,1
+bdd100k,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),50.0,600,-0.000,0.23,7.8e-02,-0.0000,2.7e-01,0,2,0.5
+bdd100k,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),50.0,600,+0.174,0.88,1.9e-54,-0.0000,1.8e-01,0,2,0.5
+bdd100k,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),50.0,600,+0.175,0.87,1.7e-54,-0.0000,1.8e-01,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",5.0,72,+0.658,0.85,5.6e-10,+0.0201,1.8e-20,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",5.0,72,+1.534,1.00,5.4e-18,+0.0062,9.6e-03,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),5.0,72,-0.001,0.25,3.2e-01,-0.0000,3.2e-01,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),5.0,72,+0.875,1.00,6.0e-23,-0.0139,9.6e-17,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),5.0,72,+0.876,1.00,5.4e-23,-0.0139,1.1e-16,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",10.0,72,+1.004,0.79,1.1e-13,+0.0108,4.1e-23,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",10.0,72,+1.488,0.99,6.2e-22,+0.0019,2.0e-01,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),10.0,72,-0.001,0.28,3.2e-01,-0.0000,3.2e-01,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),10.0,72,+0.482,0.93,1.4e-19,-0.0090,1.9e-12,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),10.0,72,+0.484,0.93,1.8e-19,-0.0090,2.3e-12,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",20.0,72,+1.618,1.00,4.8e-46,+0.0111,5.6e-37,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",20.0,72,+2.280,1.00,1.5e-43,+0.0100,8.6e-27,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),20.0,72,-0.000,0.18,3.0e-01,-0.0000,2.7e-01,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),20.0,72,+0.661,0.92,5.0e-19,-0.0011,5.2e-02,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),20.0,72,+0.661,0.92,5.0e-19,-0.0011,5.2e-02,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),"Proposed + BCP (old, calibrated delta)",50.0,72,+1.959,1.00,2.9e-61,+0.0106,1.9e-30,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),"Proposed + BCP (old, calibrated delta)",50.0,72,+2.527,1.00,4.5e-55,+0.0111,9.1e-30,0,0,1
+kodak,rate:cal (hard_bcp + margin + closed loop),hard_bcp (static + budgeted truncation),50.0,72,-0.000,0.24,3.1e-01,-0.0000,3.2e-01,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),hard_bcp (static + budgeted truncation),50.0,72,+0.568,0.94,3.3e-19,+0.0006,8.5e-04,0,0,1
+kodak,elem:cal (element selection + margin + closed loop),rate:cal (hard_bcp + margin + closed loop),50.0,72,+0.568,0.94,3.3e-19,+0.0006,8.5e-04,0,0,1

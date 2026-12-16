@@ -1,0 +1,7 @@
+{
+  "completed_steps": 112500,
+  "epochs_equivalent": 300.0,
+  "n_train_images": 3000,
+  "wallclock_s": 7655.293719291687,
+  "best_val_loss": 0.0009400916170842493
+}

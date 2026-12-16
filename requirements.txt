@@ -1,9 +1,19 @@
-torch>=2.0.0
-torchvision>=0.15.0
-numpy>=1.22.0
-scipy>=1.8.0
-matplotlib>=3.5.0
-pillow>=9.0.0
-timm>=0.6.0
-tqdm>=4.64.0
-pyyaml>=6.0
+# Versions used for the reported training runs (NVIDIA RTX 4090, Linux, Python 3.10-3.12):
+# torch 2.4.1 with CUDA 12.4, e.g. pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124
+torch==2.4.1
+torchvision==0.19.1       # needed by ultralytics (detector)
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+Pillow==13.0.0            # JPEG / WebP / JPEG2000 (OpenJPEG) / AVIF (libavif) baselines
+constriction==0.5.0       # range coder used for the ACTUAL bitstreams
+pytorch-msssim==1.0.0
+tabulate==0.10.0          # Markdown tables
+ultralytics==8.4.231      # frozen YOLOv8n: L_task (train.py --beta) and detection metrics
+# Official MSINN-VRLIC baseline (Tu et al.) only:
+compressai==1.2.6         # official entropy coder of MSINN-VRLIC (needs a C++17 compiler to build)
+einops==0.8.2
+torch_geometric==2.8.1   # imported by compressai 1.2.6
+xxhash==4.1.0
+# VVC Intra baseline: VTM-23.5, built by scripts/build_vtm.sh (not a pip package)

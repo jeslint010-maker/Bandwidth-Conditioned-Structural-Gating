@@ -1,0 +1,17 @@
+A,ref,B,n,dPSNR,p_t,dMSSSIM,viol_A_only,viol_ref_only,p_McNemar
+rate:cal,old BCP,5.0,123,0.789,0.011,0.0364,0,90,1.6e-27
+rate:cal,old BCP,10.0,0,,,,0,0,1.0
+rate:cal,old BCP,20.0,0,,,,0,0,1.0
+rate:cal,old BCP,50.0,0,,,,0,0,1.0
+elem:cal,old BCP,5.0,123,3.235,1.3e-21,0.077,0,89,3.2e-27
+elem:cal,old BCP,10.0,0,,,,0,0,1.0
+elem:cal,old BCP,20.0,0,,,,0,0,1.0
+elem:cal,old BCP,50.0,0,,,,0,0,1.0
+elem:cal,rate:cal,5.0,123,2.446,3.3e-31,0.0406,1,0,1.0
+elem:cal,rate:cal,10.0,123,1.264,2.8e-16,-0.0077,0,0,1.0
+elem:cal,rate:cal,20.0,123,1.002,1.6e-20,-0.0015,0,0,1.0
+elem:cal,rate:cal,50.0,123,0.401,0.16,-0.0018,1,1,1.0
+rate:cal,hard_bcp,5.0,123,0.0,0.96,-0.0,0,0,1.0
+rate:cal,hard_bcp,10.0,0,,,,0,0,1.0
+rate:cal,hard_bcp,20.0,0,,,,0,0,1.0
+rate:cal,hard_bcp,50.0,0,,,,0,0,1.0

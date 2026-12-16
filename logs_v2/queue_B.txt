@@ -1,0 +1,16 @@
+2026-12-09T13:38:19Z START static_l0.001_s0 --gating none --lmbda 0.001 --alpha 0.0 --seed 0
+2026-12-09T15:22:33Z END static_l0.001_s0 rc=0
+2026-12-09T15:22:33Z WAIT results_full/tables/timing_cuda.csv
+2026-12-09T15:51:33Z START static_l0.001_s1 --gating none --lmbda 0.001 --alpha 0.0 --seed 1
+2026-12-09T17:38:13Z END static_l0.001_s1 rc=0
+2026-12-09T17:38:13Z START static_l0.001_s2 --gating none --lmbda 0.001 --alpha 0.0 --seed 2
+2026-12-09T19:19:50Z END static_l0.001_s2 rc=0
+2026-12-09T19:19:50Z START proposed_l0.001_k20_s0 --gating soft --kappa 20 --lmbda 0.001 --alpha 0.1 --dec_cond inv --seed 0
+2026-12-09T21:27:31Z END proposed_l0.001_k20_s0 rc=0
+2026-12-09T21:27:31Z START hyperprior_l0.001_s0 --arch balle --gating none --lmbda 0.001 --alpha 0.0 --seed 0
+2026-12-09T22:35:47Z END hyperprior_l0.001_s0 rc=0
+2026-12-09T22:35:47Z START proposed_l0.001_k20_s1 --gating soft --kappa 20 --lmbda 0.001 --alpha 0.1 --dec_cond inv --seed 1
+2026-12-10T00:45:24Z END proposed_l0.001_k20_s1 rc=0
+2026-12-10T00:45:24Z START static_l0.01_s0 --gating none --lmbda 0.01 --alpha 0.0 --seed 0
+2026-12-10T02:31:49Z END static_l0.01_s0 rc=0
+2026-12-10T02:31:49Z QUEUE_DONE

@@ -1,0 +1,18 @@
+run,arch,gating,κ,λ,α (L_comm),seed,params,steps done,epochs (3k imgs),best.pt step,best val loss,log val rows,crop,val every,device,train h
+fix_none_l0.001_s0,hybrid,soft,10.0,0.001,0.1,0,7468675,112500,300.0,80000,0.00103,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.09
+hyperprior_l0.001_s0,balle,none,-,0.001,0.0,0,5068163,112500,300.0,112500,0.00064,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.14
+pilot_inv,hybrid,soft,10.0,0.001,0.1,0,7468675,12000,32.0,12000,0.00173,3,256,5000,cuda (NVIDIA GeForce RTX 4090),0.24
+pilot_none,hybrid,soft,10.0,0.001,0.1,0,7468675,12000,32.0,12000,0.00193,3,256,5000,cuda (NVIDIA GeForce RTX 4090),0.23
+proposed_k10_s0,hybrid,soft,10.0,0.01,0.1,0,7468675,112500,300.0,105000,0.00242,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.66
+proposed_l0.001_k10_s0,hybrid,soft,10.0,0.001,0.1,0,7468675,112500,300.0,110000,0.00095,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.2
+proposed_l0.001_k10_s1,hybrid,soft,10.0,0.001,0.1,1,7468675,112500,300.0,85000,0.00093,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.56
+proposed_l0.001_k10_s2,hybrid,soft,10.0,0.001,0.1,2,7468675,112500,300.0,112500,0.00093,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.21
+proposed_l0.001_k20_s0,hybrid,soft,20.0,0.001,0.1,0,7468675,112500,300.0,105000,0.00094,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.13
+proposed_l0.001_k20_s1,hybrid,soft,20.0,0.001,0.1,1,7468675,112500,300.0,110000,0.00093,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.16
+proposed_l0.001_k5_s0,hybrid,soft,5.0,0.001,0.1,0,7468675,112500,300.0,95000,0.00095,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.24
+proposed_l0.001_k5_s1,hybrid,soft,5.0,0.001,0.1,1,7468675,112500,300.0,65000,0.00099,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.7
+soft_nocomm_l0.001_s0,hybrid,soft,10.0,0.001,0.0,0,7468675,112500,300.0,105000,0.00058,23,256,5000,cuda (NVIDIA GeForce RTX 4090),2.14
+static_l0.001_s0,hybrid,none,-,0.001,0.0,0,7468483,112500,300.0,112500,0.00059,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.74
+static_l0.001_s1,hybrid,none,-,0.001,0.0,1,7468483,112500,300.0,112500,0.00058,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.78
+static_l0.001_s2,hybrid,none,-,0.001,0.0,2,7468483,112500,300.0,112500,0.00058,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.69
+static_l0.01_s0,hybrid,none,-,0.01,0.0,0,7468483,112500,300.0,112500,0.00258,23,256,5000,cuda (NVIDIA GeForce RTX 4090),1.77

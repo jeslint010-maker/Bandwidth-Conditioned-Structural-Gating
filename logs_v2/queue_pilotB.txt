@@ -1,0 +1,3 @@
+2026-12-09T13:22:25Z START pilot_inv --gating soft --kappa 10 --lmbda 0.001 --alpha 0.1 --dec_cond inv --seed 0
+2026-12-09T13:36:52Z END pilot_inv rc=0
+2026-12-09T13:36:52Z QUEUE_DONE

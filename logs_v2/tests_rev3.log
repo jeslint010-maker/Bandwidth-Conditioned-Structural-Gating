@@ -1,0 +1,31 @@
+== test_bcp_bound.py
+ok test_bcp_actual_within_smax
+ok test_bcp_never_exceeds_soft_set
+ok test_bcp_prefix_is_maximal
+3 tests passed
+== test_bitstream.py
+ok test_bcp
+ok test_header_index_roundtrip
+ok test_soft
+ok test_static_and_hard
+ok test_trained_hard_gate
+5 tests passed
+== test_decoder_fix.py
+ALL DECODER-FIX TESTS PASSED
+== test_gating.py
+ok test_alpha_init_over_tau_range
+ok test_bandwidth_index
+ok test_deff_from_alpha_eq32
+ok test_model_gate_values
+ok test_nested_active_sets
+ok test_proportional_and_schedule_modes
+ok test_tau_linear_eq31
+7 tests passed
+== test_latency_budget.py
+ok test_bcp_budget_uses_coded_channels
+ok test_channel_aware_timing
+ok test_hard_bcp_roundtrip_and_budget
+ok test_measured_timing_csv
+ok test_table1_smax
+ok test_violation_boundary
+6 tests passed

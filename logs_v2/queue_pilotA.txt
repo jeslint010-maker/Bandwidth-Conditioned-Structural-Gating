@@ -1,0 +1,3 @@
+2026-12-09T13:22:25Z START pilot_none --gating soft --kappa 10 --lmbda 0.001 --alpha 0.1 --dec_cond none --seed 0
+2026-12-09T13:36:16Z END pilot_none rc=0
+2026-12-09T13:36:16Z QUEUE_DONE

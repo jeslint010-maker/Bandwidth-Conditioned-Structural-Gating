@@ -1,0 +1,7 @@
+Method,BD-rate (%),RD curve monotone (seeds),ΔPSNR rate-matched (dB),points in anchor range,BD-rate p-range (dB),PSNR @0.5 bpp (dB),MS-SSIM @0.5 bpp,bpp range,seeds
+"Static / Transformer LIC (anchor, λ ∈ {0.001, 0.01}, seed 0)",0 (anchor),1/1,0 (anchor),2,26.54–33.23,nan,nan,0.062–0.348,1
+"Proposed soft gate, OP-A (λ=0.01)",+0.7 (n=1),1/1,-0.14 (n=1),4,26.72–27.17,n/a,n/a,0.064–0.088,1
+"Proposed soft gate, OP-B (λ=0.001)",+101.6 ± 6.0 †,0/3,-1.99 ± 0.06,2/2/2,30.41–31.10,31.21 ± 0.17,0.9633 ± 0.0012,0.261–0.785,3
+"Soft gate κ=5, OP-B",+96.4 ± 26.6 †,1/2,-2.33 ± 0.11,2/2,30.33–30.95,31.07 ± 0.17,0.9635 ± 0.0004,0.297–0.877,2
+"Soft gate κ=20, OP-B",+170.0 ± 7.0 †,0/2,-2.16 ± 0.01,2/2,30.24–31.20,31.24 ± 0.09,0.9633 ± 0.0010,0.278–0.719,2
+"Soft gate, α=0 (no L_comm), OP-B",n/a,1/1,+0.06 (n=1),4,no overlap,n/a,n/a,0.345–0.347,1
